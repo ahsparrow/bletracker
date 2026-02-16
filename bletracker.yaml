@@ -1,0 +1,36 @@
+esphome:
+  name: bletracker
+  friendly_name: "BLE Beacon tracker"
+
+esp32:
+  variant: esp32
+  framework:
+    type: esp-idf
+
+# Enable logging
+logger:
+
+# Enable Home Assistant API
+api:
+
+# OTA upgrade
+ota:
+  - platform: esphome
+    password: ""
+
+# WIFI settings
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+
+esp32_ble_tracker:
+  scan_parameters:
+    interval: 500ms
+    window: 333ms
+
+binary_sensor:
+  - platform: ble_presence
+    ibeacon_uuid: "031d0c00-84ec-4fba-9f0d-ff1e99f3a514"
+    timeout: 30s
+    id: "ble_beacon_tracker_alans_phone"
+    name: "BLE tracker Alan's phone"
